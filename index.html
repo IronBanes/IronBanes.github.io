@@ -1,69 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Gavin is a developer and computer science graduate who makes games, AI tools and websites.">
-  <title>Gavin | Developer</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="index-style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gavin is a developer and computer science graduate who makes games, AI tools and websites.">
+<title>Gavin | Developer</title>
+<link rel="icon" href="data:,">
+<script>
+  // Pick the theme before the page paints: saved choice, else the device setting.
+  (function () {
+    var forced = new URLSearchParams(location.search).get("theme");
+    var saved = null;
+    try { saved = localStorage.getItem("home-theme"); } catch (e) {}
+    var dark = (forced || saved) ? (forced || saved) === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lobster&display=swap">
+<link rel="stylesheet" href="index-style.css">
 </head>
 <body>
-  <header class="wrap">
-    <a class="logo" href="./">Gavin</a>
-    <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="secret-santa/">Secret Santa</a>
-      <a href="https://github.com/IronBanes">GitHub</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <h1>Hey! I’m Gavin.</h1>
-        <p class="lead">I’m a developer and computer science graduate. I make games, AI tools and websites, and I’m always learning something new.</p>
-        <p class="languages">HTML, CSS, Python, Java, C, C++ and C#</p>
-        <a class="button" href="https://github.com/IronBanes">See my GitHub</a>
-      </div>
-      <img src="assets/undraw_game_world_re_e44j.svg" width="525" height="536" alt="">
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <a class="project featured" href="https://github.com/IronBanes/MultiChatBot">
-        <h3>MultiChatBot</h3>
-        <p>A group chat where everyone brings their own AI. Each reply comes from the model and API profile of whoever triggered it.</p>
-        <span>TypeScript</span>
-      </a>
-      <div class="list">
-        <a class="project" href="https://github.com/IronBanes/AI-Response-GUI">
-          <h3>AI Response GUI</h3>
-          <p>A desktop app that runs your data through prompts loaded from instruction files.</p>
-          <span>Python, Tkinter</span>
-        </a>
-        <a class="project" href="https://github.com/IronBanes/VRTutorialGame">
-          <h3>VR Tutorial Game</h3>
-          <p>Learning VR development, working towards a multiplayer horror game.</p>
-          <span>VR</span>
-        </a>
-        <a class="project" href="https://github.com/IronBanes/Critical-Political">
-          <h3>Critical Political</h3>
-          <p>A game made for a school game jam.</p>
-          <span>Game jam</span>
-        </a>
-        <a class="project" href="https://github.com/IronBanes/Command-Line-Ecommerce-Store">
-          <h3>Command Line Store</h3>
-          <p>An ecommerce store that runs entirely in the terminal.</p>
-          <span>Python, SQL</span>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="wrap">
-    <a href="https://github.com/IronBanes?tab=repositories">All repositories</a>
-    <a href="secret-santa/">Secret Santa</a>
-  </footer>
+<div class="wrap">
+<header><a class="logo" href="./">Gavin</a>
+<div class="right">
+<nav><a href="#projects">Projects</a><a href="mtg-scanner/">Card Scanner</a><a href="secret-santa/">Secret Santa</a><a href="https://github.com/IronBanes">GitHub</a></nav>
+<button class="theme" id="theme" type="button" aria-pressed="false"><span class="knob" aria-hidden="true"></span><span class="sr">Dark mode</span></button>
+</div></header>
+<div class="grid">
+<section class="tile hello"><span class="art wave" aria-hidden="true">👋</span><h1>Hey! I’m Gavin.</h1><p>A developer and computer science graduate who makes games, AI tools and websites.</p></section>
+<a class="tile gh" href="https://github.com/IronBanes"><span class="label">Code</span><strong>See my GitHub →</strong></a>
+<div class="tile langs-tile"><span class="label">I write</span><div class="langs"><span>HTML</span><span>CSS</span><span>Python</span><span>Java</span><span>C</span><span>C++</span><span>C#</span></div></div>
+<a class="tile scanner" href="mtg-scanner/"><span class="art card" aria-hidden="true"><span class="scan"></span></span><span class="label">Try it · phone app</span><h2>Card Scanner</h2><p>Scan, price and track Magic: The Gathering cards and decks.</p><span class="go">Open →</span></a>
+<a class="tile santa" href="secret-santa/"><span class="art bulbs" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 0Q50 60 100 0" vector-effect="non-scaling-stroke"/></svg><i style="--c:#ff4d4d;--y:4px"></i><i style="--c:#ffd23f;--y:15px"></i><i style="--c:#35d07f;--y:22px"></i><i style="--c:#4da8ff;--y:26px"></i><i style="--c:#ff7ac6;--y:26px"></i><i style="--c:#ffd23f;--y:22px"></i><i style="--c:#35d07f;--y:15px"></i><i style="--c:#ff4d4d;--y:4px"></i></span><span class="art gift" aria-hidden="true"><span class="bow"></span></span><span class="label">Try it · for friends</span><h2>Secret Santa</h2><p>Draw names for our gift swap from your own private link.</p><span class="go">Open →</span></a>
+<h3 class="section" id="projects">Projects</h3>
+<a class="tile proj feature" href="https://github.com/IronBanes/MultiChatBot"><span>TypeScript</span><h4>MultiChatBot</h4><p>A group chat where everyone brings their own AI. Each reply comes from whoever triggered it.</p></a>
+<a class="tile proj" href="https://github.com/IronBanes/AI-Response-GUI"><span>Python</span><h4>AI Response GUI</h4><p>Runs your data through prompts from instruction files.</p></a>
+<a class="tile proj" href="https://github.com/IronBanes/VRTutorialGame"><span>VR</span><h4>VR Tutorial Game</h4><p>Working towards a multiplayer horror game.</p></a>
+<a class="tile proj" href="https://github.com/IronBanes/Critical-Political"><span>Game jam</span><h4>Critical Political</h4><p>A game made for a school game jam.</p></a>
+<a class="tile proj" href="https://github.com/IronBanes/Command-Line-Ecommerce-Store"><span>Python, SQL</span><h4>Command Line Store</h4><p>An ecommerce store in the terminal.</p></a>
+<a class="tile proj more" href="https://github.com/IronBanes?tab=repositories"><span>More</span><h4>All repositories →</h4><p>Mods, game jams and experiments.</p></a>
+</div>
+<footer><a href="https://github.com/IronBanes?tab=repositories">All repositories</a><a href="mtg-scanner/">Card Scanner</a><a href="secret-santa/">Secret Santa</a></footer>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement, button = document.getElementById("theme");
+    function show() {
+      var dark = root.dataset.theme === "dark";
+      button.setAttribute("aria-pressed", dark);
+      button.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    }
+    button.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("home-theme", root.dataset.theme); } catch (e) {}
+      show();
+    });
+    show();
+  })();
+</script>
 </body>
 </html>

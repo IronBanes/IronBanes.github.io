@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#10204a">
+  <title>Secret Santa</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="santa.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="lights" aria-hidden="true">
+    <div class="strand"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 0Q50 80 100 0" vector-effect="non-scaling-stroke"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="strand"><svg class="wire" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 0Q50 80 100 0" vector-effect="non-scaling-stroke"/></svg><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <header><a href="../">Gavin</a></header>
+
+  <main>
+    <h1 id="event">Secret Santa</h1>
+    <p id="message" aria-live="polite">Loading…</p>
+
+    <div id="stage" hidden>
+      <div class="presents" id="presents" aria-hidden="true">
+        <button class="present red" type="button" tabindex="-1"><span class="lid"></span><span class="box"></span></button>
+        <button class="present gold" type="button" tabindex="-1"><span class="lid"></span><span class="box"></span></button>
+        <button class="present green" type="button" tabindex="-1"><span class="lid"></span><span class="box"></span></button>
+      </div>
+      <div class="tag" id="tag" hidden aria-live="polite">
+        <span>You’re getting a gift for</span>
+        <strong id="recipient"></strong>
+        <div id="their-ideas"></div>
+      </div>
+    </div>
+
+    <button id="action" class="primary" type="button" hidden></button>
+    <p id="details" hidden></p>
+
+    <section id="wish" hidden aria-labelledby="wish-title">
+      <h2 id="wish-title">Your wishlist</h2>
+      <p id="wish-summary"></p>
+      <button id="wish-edit" class="secondary" type="button">Add ideas</button>
+    </section>
+
+    <form id="editor" hidden>
+      <h2>Your wishlist</h2>
+      <p>Only the person who draws you will see this. You can change it any time.</p>
+      <label>Idea 1 <input name="idea" maxlength="150" autocomplete="off"></label>
+      <label>Idea 2 <input name="idea" maxlength="150" autocomplete="off"></label>
+      <label>Idea 3 <input name="idea" maxlength="150" autocomplete="off"></label>
+      <p class="hint">All three are optional. Links work too.</p>
+      <button class="primary" type="submit">Save wishlist</button>
+      <button class="secondary" type="button" id="editor-cancel">Go back</button>
+    </form>
+
+    <noscript>This page needs JavaScript to draw a name.</noscript>
+  </main>
+
+  <footer class="drift">
+    <p id="count" aria-live="polite"></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="santa.js"></script>
+</body>
+</html>

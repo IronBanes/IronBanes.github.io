@@ -1,70 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="./index-style.css">
-    <script src="https://kit.fontawesome.com/c8e4d183c2.js" crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gavin is a developer and computer science graduate who makes games, AI tools and websites.">
+  <title>Gavin | Developer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="index-style.css">
 </head>
 <body>
-    <section id="about-me">
-        <nav>
-            <div class="personal__logo">Gavin</div>
-            <ul class="nav__link--list">
-                <li class="nav__link--item">
-                    <a href="#languages" class=
-                    "nav__link--anchor 
-                    link__hover-effect 
-                    link__hover-effect--black
-                    ">Languages</a>
-                </li>
-                <li class="nav__link--item"><a href="#projects" class=
-                    "nav__link--anchor 
-                    link__hover-effect 
-                    link__hover-effect--black
-                    ">Projects</a>
-                </li>
-                <li class="nav__link--item"><a href="#contact" class=
-                    "nav__link--anchor 
-                    nav__link--anchor-primary
-                    ">Contact</a>
-                </li>
-            </ul>
-        </nav>
-        <div class="flex flex-1">
-            <div class="about-me__info row">
-                <div class="about-me__info--container">
-                    <h1 class="about-me__info--title">Hey! I'm 
-                        <span class="text--blue">Gavin</span></h1>
-                    <p class="about-me__info--para">
-                        I am a <strong class="text--blue">developer</strong> with a passion for creating 
-                        beautiful and functional websites. I have experience with 
-                        HTML, CSS, C, C++, C#, and Java. 
-                        I am always looking to learn new technologies and improve my 
-                        skills.
-                    </p>
-                    <div class="about-me__links">
-                        <a href="" class="about-me__link">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="" class="about-me__link">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="" class="about-me__link">
-                            <i class="far fa-envelope"></i>
-                        </a>
-                    </div>
-                </div>
-                <figure class="about-me__img--container">
-                    <img src="./assets/undraw_game_world_re_e44j.svg" class="about-me__img" alt="picture of game design">
-                </figure>
-            </div>
-        </div>
-    </section>
-    <section id="languages">
-        
+  <header class="wrap">
+    <a class="logo" href="./">Gavin</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="secret-santa/">Secret Santa</a>
+      <a href="https://github.com/IronBanes">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Hey! I’m Gavin.</h1>
+        <p class="lead">I’m a developer and computer science graduate. I make games, AI tools and websites, and I’m always learning something new.</p>
+        <p class="languages">HTML, CSS, Python, Java, C, C++ and C#</p>
+        <a class="button" href="https://github.com/IronBanes">See my GitHub</a>
+      </div>
+      <img src="assets/undraw_game_world_re_e44j.svg" width="525" height="536" alt="">
     </section>
 
+    <section id="projects">
+      <h2>Projects</h2>
+      <a class="project featured" href="https://github.com/IronBanes/MultiChatBot">
+        <h3>MultiChatBot</h3>
+        <p>A group chat where everyone brings their own AI. Each reply comes from the model and API profile of whoever triggered it.</p>
+        <span>TypeScript</span>
+      </a>
+      <div class="list">
+        <a class="project" href="https://github.com/IronBanes/AI-Response-GUI">
+          <h3>AI Response GUI</h3>
+          <p>A desktop app that runs your data through prompts loaded from instruction files.</p>
+          <span>Python, Tkinter</span>
+        </a>
+        <a class="project" href="https://github.com/IronBanes/VRTutorialGame">
+          <h3>VR Tutorial Game</h3>
+          <p>Learning VR development, working towards a multiplayer horror game.</p>
+          <span>VR</span>
+        </a>
+        <a class="project" href="https://github.com/IronBanes/Critical-Political">
+          <h3>Critical Political</h3>
+          <p>A game made for a school game jam.</p>
+          <span>Game jam</span>
+        </a>
+        <a class="project" href="https://github.com/IronBanes/Command-Line-Ecommerce-Store">
+          <h3>Command Line Store</h3>
+          <p>An ecommerce store that runs entirely in the terminal.</p>
+          <span>Python, SQL</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a href="https://github.com/IronBanes?tab=repositories">All repositories</a>
+    <a href="secret-santa/">Secret Santa</a>
+  </footer>
 </body>
 </html>
